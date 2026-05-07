@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<nav class="navbar">
+    <a href="index.html">Inicio</a>
+    <a href="Presentacion.html">Presentación</a>
+    <a href="Datos.html">Datos</a>
+    <a href="estudio.html">Estudios</a>
+    <a href="Pasatiempos.html">Pasatiempos</a>
+    <a href="Referencias.html">Referencias</a>
+    <a href="contacto.html">Contacto</a>
+</nav>
+<body>
+<style>
+        body {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            background-color:rgba(227, 141, 169, 0.827); /* Fondo rosa muy clarito */
+            text-align: center;
+        }
+
+
+         nav {
+            background-color: rgb(227, 129, 145); /* rosa fuerte */
+            padding: 15px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+        }
+
+        nav a {
+            color: rgb(94, 14, 14);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        
+
+    </style>
+
+    <style>
+    /* El contenedor blanco con el borde verde grueso */
+    .seccion-contacto {
+        background-color: white; /* Fondo blanco sólido como la imagen */
+        border: 10px solid #a62680; /* Borde verde grueso */
+        border-radius: 40px; /* Esquinas muy redondeadas */
+        max-width: 500px;
+        margin: 40px auto;
+        padding: 30px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1); /* Sombra suave para que resalte */
+    }
+
+    /* Título centrado y verde */
+    h2 {
+        color: #1b535e;
+        text-align: center;
+        font-family: 'Times New Roman', serif;
+        font-size: 28px;
+        margin-top: 0;
+    }
+
+    /* Estilo de las etiquetas (Nombre, Correo, etc.) */
+    label {
+        display: block;
+        color: #5e1b34;
+        font-weight: bold;
+        margin: 15px 0 5px 5px;
+    }
+
+    /* Inputs con bordes redondeados y finos */
+    input, textarea {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #d5ebd6; /* Borde verde clarito para los cuadros */
+        border-radius: 15px;
+        box-sizing: border-box; /* Para que no se salgan del cuadro */
+        font-family: Arial, sans-serif;
+    }
+
+    /* El botón de enviar redondeado */
+    .btn-enviar {
+        background-color: #76195e;
+        color: white;
+        border: none;
+        padding: 12px 40px;
+        border-radius: 25px;
+        font-weight: bold;
+        cursor: pointer;
+        display: block;
+        margin: 25px auto 0;
+        transition: 0.3s;
+    }
+
+    .btn-enviar:hover {
+        background-color: #47162d;
+        transform: scale(1.05);
+    }
+</style>
+
+   <div class="seccion-contacto">
+    <h2>Contacto</h2>
+    <form action="https://formspree.io/f/xqendegn" method="POST">
+        
+        <label>Nombre:</label>
+        <input type="text" name="nombre" placeholder="Escribe tu nombre">
+
+        <label>Correo Electrónico:</label>
+        <input type="email" name="email" placeholder="ejemplo@correo.com">
+
+        <label>Mensaje:</label>
+        <textarea name="mensaje" rows="4" placeholder="¿En qué puedo ayudarte?"></textarea>
+
+        <button type="submit" class="btn-enviar">Enviar</button>
+    </form>
+</div> 
+      
+</body>
+</html>

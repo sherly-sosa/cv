@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>presentacion</title>
+</head>
+<nav>
+        <a href="index.html">Inicio</a>
+        <a href="presentacion.html">Presentación</a>
+        <a href="Datos.html">Datos</a>
+        <a href="estudio.html">Estudios</a>
+        <a href="Pasatiempos.html">Pasatiempos</a>
+        <a href="Referencias.html">Referencias</a>
+        <a href="contacto.html">Contacto</a>
+    </nav>
+<body>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            background-color:rgba(227, 141, 169, 0.827); /* Fondo rosa muy clarito */
+            text-align: center;
+        }
+
+
+         nav {
+            background-color: rgb(227, 129, 145); /* rosa fuerte */
+            padding: 15px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+        }
+
+        nav a {
+            color: rgb(94, 14, 14);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        
+
+    </style>
+    <center><h1>PRESENTACION</h1></center>
+    <div clss=" contenedor-msj">Soy una señorita responsable
+Que busca seguir aprendiendo nuevos temas  para mi carrera, apesar de los
+ problemas intento no rendirme nunca, y saber aprovechar cada oportunidad, apendo rapido me gusta 
+ ser organizada y respetuosa.  </div>
+<audio id="miMusica" loop>
+   
+<source src="audio/sonido1.mp3" type="audio/mpeg">
+</audio>
+<div style="text-align: right; padding: 10px;">
+    <button onclick="reproducir()" style="background:#d7659e; color:rgb(226, 180, 232); border:none; border-radius:15px; cursor:pointer;">
+         Activar audio
+    </button>
+</div>
+<script>
+    function reproducir() {
+        var audio = document.getElementById("miMusica");
+        audio.play();
+    }
+</script>
+<head>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+</body>
+</html>
