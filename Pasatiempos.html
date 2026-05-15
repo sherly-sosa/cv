@@ -1,59 +1,164 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PASATIEMPOS</title>
-</head>
-<nav class="navbar">
-    <a href="index.html">Inicio</a>
-    <a href="Presentacion.html">Presentación</a>
-    <a href="Datos.html">Datos</a>
-    <a href="estudio.html">Estudios</a>
-    <a href="Pasatiempos.html">Pasatiempos</a>
-    <a href="Referencias.html">Referencias</a>
-    <a href="Contacto.html">Contacto</a>
-</nav>
-<body>
+    <title>Pasatiempos - Sherly Vanessa Sosa</title>
     <style>
+        /* --- ESTILOS GENERALES --- */
         body {
             margin: 0;
             font-family: 'Georgia', serif;
-            background-color:rgba(227, 141, 169, 0.827); /* Fondo rosa muy clarito */
+            background-color: rgba(227, 141, 169, 0.827);
             text-align: center;
         }
 
-
-         nav {
-            background-color: rgb(227, 129, 145); /* rosa fuerte */
-            padding: 15px;
+        /* --- NAVEGACIÓN --- */
+        nav {
+            background-color: rgb(227, 129, 145);
+            padding: 15px 20px;
             display: flex;
-            justify-content: flex-end;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .nav-links {
+            display: flex;
             gap: 20px;
         }
 
-        nav a {
+        .nav-links a {
             color: rgb(94, 14, 14);
             text-decoration: none;
             font-size: 14px;
+            font-weight: bold;
         }
 
-        
+        /* --- BOTÓN HAMBURGUESA --- */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
 
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: rgb(94, 14, 14);
+            border-radius: 2px;
+        }
+
+        /* --- DISEÑO MÓVIL --- */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: rgb(199, 108, 121);
+                padding: 10px 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 15px;
+                border-bottom: 1px solid rgba(0,0,0,0.05);
+            }
+        }
+
+        /* --- CONTENIDO --- */
+        h1 { color: #561d38; margin-top: 30px; }
+
+        .card-pasatiempos {
+            
+            border-radius: 15px;
+            padding: 25px;
+            width: 85%;
+            max-width: 600px;
+            margin: 30px auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        ul {
+            text-align: left;
+            font-size: 18px;
+            color: #5e1b34;
+            line-height: 2;
+        }
+
+        video {
+            border-radius: 10px;
+            max-width: 100%;
+            height: auto;
+            border: 3px solid #rgb(227, 129, 145);
+        }
     </style>
-<center><h1>PASATIEMPOS</h1></center>
+</head>
+<body>
 
-<div class="card-datos">
-    <ul style="flex: 1;">
-        <li>Escuchar musica</li>
-        <li>Cocinar</li>
-        <li>Ver novelas</li>
-    </ul>
-    <div style="flex: 1;"></div>
+    <nav>
+        <span style="color: rgb(94, 14, 14); font-weight: bold;">Pasatiempos</span>
+
+        <button class="hamburger" id="btn-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-links" id="nav-links">
+            <a href="index.html">Inicio</a>
+            <a href="Presentacion.html">Presentación</a>
+            <a href="Datos.html">Datos</a>
+            <a href="estudio.html">Estudios</a>
+            <a href="Pasatiempos.html">Pasatiempos</a>
+            <a href="Referencias.html">Referencias</a>
+            <a href="Contacto.html">Contacto</a>
+        </div>
+    </nav>
+
+    <h1>PASATIEMPOS</h1>
+
+    <div class="card-pasatiempos">
+        <ul>
+            <li> Escuchar música</li>
+            <li> Cocinar</li>
+            <li> Ver novelas</li>
+        </ul>
+        
         <video width="320" height="240" controls>
             <source src="video/vide2.mp4" type="video/mp4">
+            Tu navegador no soporta el video.
         </video>
     </div>
-</div>
+
+    <script>
+        const btnMenu = document.getElementById('btn-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        btnMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+
 </body>
 </html>

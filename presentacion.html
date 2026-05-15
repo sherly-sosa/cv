@@ -1,69 +1,174 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>presentacion</title>
-</head>
-<nav>
-        <a href="index.html">Inicio</a>
-        <a href="presentacion.html">Presentación</a>
-        <a href="Datos.html">Datos</a>
-        <a href="estudio.html">Estudios</a>
-        <a href="Pasatiempos.html">Pasatiempos</a>
-        <a href="Referencias.html">Referencias</a>
-        <a href="contacto.html">Contacto</a>
-    </nav>
-<body>
+    <title>Presentación - Sherly Vanessa Sosa</title>
     <style>
+        /* --- ESTILOS GENERALES --- */
         body {
             margin: 0;
             font-family: 'Georgia', serif;
-            background-color:rgba(227, 141, 169, 0.827); /* Fondo rosa muy clarito */
+            background-color: rgba(227, 141, 169, 0.827);
             text-align: center;
         }
 
-
-         nav {
-            background-color: rgb(227, 129, 145); /* rosa fuerte */
-            padding: 15px;
+        /* --- BARRA DE NAVEGACIÓN --- */
+        nav {
+            background-color: rgb(227, 129, 145);
+            padding: 15px 20px;
             display: flex;
-            justify-content: flex-end;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .nav-links {
+            display: flex;
             gap: 20px;
         }
 
-        nav a {
+        .nav-links a {
             color: rgb(94, 14, 14);
             text-decoration: none;
             font-size: 14px;
+            font-weight: bold;
         }
 
-        
+        /* --- BOTÓN HAMBURGUESA --- */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
 
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: rgb(94, 14, 14);
+            border-radius: 2px;
+        }
+
+        /* --- DISEÑO MÓVIL --- */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: rgb(227, 129, 145);
+                padding: 10px 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 15px;
+                border-bottom: 1px solid rgba(0,0,0,0.05);
+            }
+        }
+
+        /* --- CONTENIDO --- */
+        h1 { color: #561d38; margin-top: 30px; }
+
+        .contenedor-msj {
+            
+            
+            border-radius: 15px;
+            padding: 30px;
+            width: 80%;
+            max-width: 600px;
+            margin: 40px auto;
+            color: #2e0b1c;
+            line-height: 1.6;
+            font-size: 18px;
+        }
+
+        .btn-audio {
+            background: #d7659e;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
     </style>
-    <center><h1>PRESENTACION</h1></center>
-    <div clss=" contenedor-msj">Soy una señorita responsable
-Que busca seguir aprendiendo nuevos temas  para mi carrera, apesar de los
- problemas intento no rendirme nunca, y saber aprovechar cada oportunidad, apendo rapido me gusta 
- ser organizada y respetuosa.  </div>
-<audio id="miMusica" loop>
-   
-<source src="audio/sonido1.mp3" type="audio/mpeg">
-</audio>
-<div style="text-align: right; padding: 10px;">
-    <button onclick="reproducir()" style="background:#d7659e; color:rgb(226, 180, 232); border:none; border-radius:15px; cursor:pointer;">
-         Activar audio
-    </button>
-</div>
-<script>
-    function reproducir() {
-        var audio = document.getElementById("miMusica");
-        audio.play();
-    }
-</script>
-<head>
-    <link rel="stylesheet" href="estilos.css">
 </head>
+<body>
+
+    <nav>
+        <span style="color: rgb(94, 14, 14); font-weight: bold;">Presentación</span>
+
+        <button class="hamburger" id="btn-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-links" id="nav-links">
+            <a href="index.html">Inicio</a>
+            <a href="presentacion.html">Presentación</a>
+            <a href="Datos.html">Datos</a>
+            <a href="estudio.html">Estudios</a>
+            <a href="Pasatiempos.html">Pasatiempos</a>
+            <a href="Referencias.html">Referencias</a>
+            <a href="contacto.html">Contacto</a>
+        </div>
+    </nav>
+
+    <h1>PRESENTACIÓN</h1>
+
+    <div class="contenedor-msj">
+        Soy una señorita responsable que busca seguir aprendiendo nuevos temas para mi carrera. 
+        A pesar de los problemas, intento no rendirme nunca y saber aprovechar cada oportunidad. 
+        Aprendo rápido, me gusta ser organizada y respetuosa.
+    </div>
+
+    <audio id="miMusica" loop>
+        <source src="audio/sonido1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div style="margin-top: 20px;">
+        <button class="btn-audio" onclick="reproducir()">
+            Activar audio
+        </button>
+    </div>
+
+    <script>
+        // Función para el Menú
+        const btnMenu = document.getElementById('btn-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        btnMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Función para el Audio
+        function reproducir() {
+            var audio = document.getElementById("miMusica");
+            if (audio.paused) {
+                audio.play();
+            } else {
+                audio.pause();
+            }
+        }
+    </script>
 
 </body>
 </html>

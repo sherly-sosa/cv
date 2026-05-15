@@ -1,77 +1,187 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>REFERENCIAS</title>
-</head>
-<nav class="navbar">
-    <a href="index.html">Inicio</a>
-    <a href="Presentacion.html">Presentación</a>
-    <a href="Datos.html">Datos</a>
-    <a href="estudio.html">Estudios</a>
-    <a href="Pasatiempos.html">Pasatiempos</a>
-    <a href="Referencias.html">Referencias</a>
-    <a href="contacto.html">Contacto</a>
-</nav>
-<body>
+    <title>Referencias - Sherly Vanessa Sosa</title>
     <style>
+        /* --- ESTILOS GENERALES --- */
         body {
             margin: 0;
             font-family: 'Georgia', serif;
-            background-color:rgba(227, 141, 169, 0.827); /* Fondo rosa muy clarito */
+            background-color: rgba(227, 141, 169, 0.827);
             text-align: center;
         }
 
-
-         nav {
-            background-color: rgb(227, 129, 145); /* rosa fuerte */
-            padding: 15px;
+        /* --- BARRA DE NAVEGACIÓN --- */
+        nav {
+            background-color: rgb(227, 129, 145);
+            padding: 15px 20px;
             display: flex;
-            justify-content: flex-end;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .nav-links {
+            display: flex;
             gap: 20px;
         }
 
-        nav a {
+        .nav-links a {
             color: rgb(94, 14, 14);
             text-decoration: none;
             font-size: 14px;
+            font-weight: bold;
         }
 
-        
+        /* --- BOTÓN HAMBURGUESA --- */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
 
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: rgb(94, 14, 14);
+            border-radius: 2px;
+        }
+
+        /* --- DISEÑO MÓVIL --- */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: rgb(227, 129, 145);
+                padding: 10px 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 15px;
+                border-bottom: 1px solid rgba(0,0,0,0.05);
+            }
+        }
+
+        /* --- ESTILO DE REFERENCIAS --- */
+        h1 { color: #561d38; margin-top: 30px; }
+
+        .contenedor-referencias {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 10px;
+        }
+
+        .referencia {
+            
+            border-radius: 20px;
+            margin-bottom: 20px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: left;
+            transition: transform 0.3s;
+        }
+
+        .referencia:hover {
+            transform: scale(1.02);
+        }
+
+        .referencia h3 {
+            margin: 0;
+            color: #ca4974;
+            text-transform: uppercase;
+            font-size: 18px;
+        }
+
+        .referencia p {
+            margin: 5px 0;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .telefono {
+            font-weight: bold;
+            color: #1b535e;
+        }
     </style>
+</head>
+<body>
 
-<div style="max-width: 800px; margin: auto;">
-    <div class="referencia">
-       <li><h3>LILIAN SOLIS</h3></li>
-        <p>Trabajadora en una empresa textil</p>
-        <p>+502 44572149</p>
-    </div>
+    <nav>
+        <span style="color: rgb(94, 14, 14); font-weight: bold;">Mis Referencias</span>
+
+        <button class="hamburger" id="btn-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-links" id="nav-links">
+            <a href="index.html">Inicio</a>
+            <a href="Presentacion.html">Presentación</a>
+            <a href="Datos.html">Datos</a>
+            <a href="estudio.html">Estudios</a>
+            <a href="Pasatiempos.html">Pasatiempos</a>
+            <a href="Referencias.html">Referencias</a>
+            <a href="contacto.html">Contacto</a>
+        </div>
+    </nav>
+
+    <h1>REFERENCIAS PERSONALES</h1>
+
+    <div class="contenedor-referencias">
+        <div class="referencia">
+            <h3>Lilian Solís</h3>
+            <p>Empresa Textil</p>
+            <p class="telefono"> +502 44572149</p>
+        </div>
+
+        <div class="referencia">
+            <h3>Alexander Bran</h3>
+            <p>Maestro</p>
+            <p class="telefono"> +502 56859856</p>
+        </div>
+
+        <div class="referencia">
+            <h3>Ashly Queche</h3>
+            <p>Jefa de Empleados</p>
+            <p class="telefono"> +502 45698445</p>
+        </div>
+
+        <div class="referencia">
+            <h3>Maria Rodriguez</h3>
+            <p>Doctora</p>
+            <p class="telefono"> +502 78984635</p>
+        </div>
     </div>
 
-    <div style="max-width: 800px; margin: auto;">
-    <div class="referencia">
-       <li><h3>ALEXANDER BRAN</h3></li>
-        <p>Maestro</p>
-        <p>+502 56859856</p>
-    </div>
-    </div>
+    <script>
+        const btnMenu = document.getElementById('btn-menu');
+        const navLinks = document.getElementById('nav-links');
 
-    <div style="max-width: 800px; margin: auto;">
-    <div class="referencia">
-       <li><h3>Ashly Queche</h3></li>
-        <p>Jefa de empleados</p>
-        <p>+502 45698445</p>
-    </div>
-    </div>
+        btnMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
 
-    <div style="max-width: 800px; margin: auto;">
-    <div class="referencia">
-       <li><h3>Maria Rodriguez</h3></li>
-        <p>Doctora</p>
-        <p>+502 78984635</p>
-    </div>
-    </div>
 </body>
 </html>

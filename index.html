@@ -2,76 +2,129 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CV - Sherly Vanessa Sosa</title>
+
     <style>
         body {
             margin: 0;
             font-family: 'Georgia', serif;
-            background-color:rgba(227, 141, 169, 0.827); /* Fondo rosa muy clarito */
+            background-color: rgba(227, 141, 169, 0.827);
             text-align: center;
         }
 
-        /* Barra de navegación */
-        nav {
-            background-color: rgb(227, 129, 145); /* rosa fuerte */
-            padding: 15px;
-            display: flex;
-            justify-content: flex-end;
-            gap: 20px;
-        }
-
-       
-        nav a {
-            color: rgb(94, 14, 14);
-            text-decoration: none;
-            font-size: 14px;
-        }
-
-        /* Foto de perfil cuadrada */
+        /* --- FOTO CUADRADA --- */
         .foto-perfil {
             width: 200px;
             height: 200px;
-            border-radius: 50%;
-            border: 5px solid #9b1b42;
+            border-radius: 0; 
+            border: 5px solid #561d38;
             margin-top: 50px;
             object-fit: cover;
         }
 
-        h1 {
-            color: #4c1633;
-            margin-top: 20px;
+        /* --- NAVEGACIÓN --- */
+        nav {
+            background-color: rgb(227, 129, 145);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
         }
 
-        .subtitulo {
-            font-style: italic;
-            color: #1d4454;
+        /* EL BOTÓN (HAMBURGUESA) */
+        .hamburger {
+            display: none; /* Se oculta en computadora */
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            background: none;
+            border: none;
+            padding: 10px;
+            z-index: 1000;
         }
 
-        /* Caja de bienvenida */
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: black;
+            border-radius: 2px;
+        }
+
+        /* MENÚ DE ENLACES */
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: rgb(11, 2, 2);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* --- DISEÑO MÓVIL --- */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex; /* Aparece en celulares */
+            }
+
+            .nav-links {
+                display: none; /* Se esconde el menú */
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: rgb(227, 129, 145);
+                padding: 10px 0;
+                z-index: 999;
+            }
+
+            /* Esta es la clase que activa el Java */
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 15px;
+                border-bottom: 1px solid rgba(0,0,0,0.1);
+            }
+        }
+
+        h1 { color: #d0556d; margin-top: 20px; }
         .contenedor-msj {
-            background-color: rgba(220, 114, 184, 0.5);
-            border: 1px solid #216fb7;
+            border: 1px solid #d25f5f;
             border-radius: 15px;
             padding: 20px;
             width: 70%;
             margin: 40px auto;
-            color: #3e0b0b;
         }
     </style>
 </head>
 <body>
 
-    
-<nav class="navbar">
-    <a href="index.html">Inicio</a>
-    <a href="Presentacion.html">Presentación</a>
-    <a href="Datos.html">Datos</a>
-    <a href="estudio.html">Estudios</a>
-    <a href="Pasatiempos.html">Pasatiempos</a>
-    <a href="Referencias.html">Referencias</a>
-    <a href="Contacto.html">Contacto</a>
-</nav>
+    <nav>
+        <span style="font-weight: bold;">Menú</span>
 
+        <button class="hamburger" id="boton-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-links" id="enlaces-menu">
+            <a href="presentacion.html">Presentación</a>
+            <a href="Datos.html">Datos</a>
+            <a href="estudio.html">Estudios</a>
+            <a href="Pasatiempos.html">Pasatiempos</a>
+            <a href="Referencias.html">Referencias</a>
+        </div>
+    </nav>
+    
     <img src="img/yo.jpeg" alt="Foto de Sherly" class="foto-perfil">
 
     <h1>Sherly Vanessa Sosa</h1>
@@ -80,11 +133,16 @@
     <div class="contenedor-msj">
         Bienvenido a mi Curriculum Vitae. Utilice el menú de arriba para ver las diferentes secciones.
     </div>
-    <head>
-    <link rel="stylesheet" href="estilos.css">
 
-   
-</head>
+    <script>
+        const btn = document.getElementById('boton-menu');
+        const menu = document.getElementById('enlaces-menu');
+
+        btn.addEventListener('click', function() {
+            // "Toggle" significa que si no tiene la clase, la pone, y si la tiene, la quita.
+            menu.classList.toggle('show');
+        });
+    </script>
 
 </body>
 </html>

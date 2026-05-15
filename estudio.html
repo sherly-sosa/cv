@@ -1,67 +1,172 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ESTUDIO</title>
-</head>
-<nav class="navbar">
-    <a href="index.html">Inicio</a>
-    <a href="Presentacion.html">Presentación</a>
-    <a href="Datos.html">Datos</a>
-    <a href="estudio.html">Estudios</a>
-    <a href="Pasatiempos.html">Pasatiempos</a>
-    <a href="Referencias.html">Referencias</a>
-    <a href="Contacto.html">Contacto</a>
-</nav>
-
-
-<body>
-   <style>
+    <title>Estudios - Sherly Vanessa Sosa</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
         body {
             margin: 0;
             font-family: 'Georgia', serif;
-            background-color:rgba(227, 141, 169, 0.827); /* Fondo rosa muy clarito */
+            background-color: rgba(227, 141, 169, 0.827);
             text-align: center;
         }
 
-
-         nav {
-            background-color: rgb(227, 129, 145); /* rosa fuerte */
-            padding: 15px;
+        /* --- NAVEGACIÓN --- */
+        nav {
+            background-color: rgb(227, 129, 145);
+            padding: 15px 20px;
             display: flex;
-            justify-content: flex-end;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .nav-links {
+            display: flex;
             gap: 20px;
         }
 
-        nav a {
+        .nav-links a {
             color: rgb(94, 14, 14);
             text-decoration: none;
             font-size: 14px;
+            font-weight: bold;
         }
 
-        
+        /* --- BOTÓN HAMBURGUESA --- */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
 
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: rgb(94, 14, 14);
+            border-radius: 2px;
+        }
+
+        /* --- DISEÑO MÓVIL --- */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: rgb(227, 129, 145);
+                padding: 10px 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 15px;
+                border-bottom: 1px solid rgba(0,0,0,0.05);
+            }
+        }
+
+        /* --- CONTENIDO DE ESTUDIOS --- */
+        h1 { color: #561d38; margin-top: 30px; }
+
+        .contenedor-msj {
+            
+            border-radius: 15px;
+            padding: 25px;
+            width: 85%;
+            max-width: 500px;
+            margin: 40px auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 20px;
+            font-size: 18px;
+            border-left: 4px solid #ca4974;
+            padding-left: 15px;
+        }
+
+        .etiqueta {
+            font-weight: bold;
+            color: #ca4974;
+            display: block;
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
     </style>
+</head>
+<body>
 
-    <CENTER><h1>ESTUDIOS</h1></CENTER>
-    <style>
-    
-    .foto-cuadrada {
-        width: 200px;
-        margin-right: 30px;
-        border-radius: 10px;
-    }
-    .info-texto p { margin: 10px 0; font-size: 18px; }
-    .etiqueta { font-weight: bold; color: #ca4974; }
-</style>
-<div class="contenedor-msj" style="text-align: left;">
-    <ul>
-        <li><strong>Primaria:</strong> Escuela Guardia De Honor</li>
-        <li><strong>Básicos:</strong> Liceo Compu-Market</li>
-        <li><strong>Diversificado (2025 - Actual):</strong> Instituto Profesional de Computación</li>
-    </ul>
-</div>
+    <nav>
+        <span style="color: rgb(94, 14, 14); font-weight: bold;">Mis Estudios</span>
+
+        <button class="hamburger" id="btn-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-links" id="nav-links">
+            <a href="index.html">Inicio</a>
+            <a href="Presentacion.html">Presentación</a>
+            <a href="Datos.html">Datos</a>
+            <a href="estudio.html">Estudios</a>
+            <a href="Pasatiempos.html">Pasatiempos</a>
+            <a href="Referencias.html">Referencias</a>
+            <a href="Contacto.html">Contacto</a>
+        </div>
+    </nav>
+
+    <h1>ESTUDIOS</h1>
+
+    <div class="contenedor-msj">
+        <ul>
+            <li>
+                <span class="etiqueta">Primaria</span>
+                Escuela Guardia De Honor
+            </li>
+            <li>
+                <span class="etiqueta">Básicos</span>
+                Liceo Compu-Market
+            </li>
+            <li>
+                <span class="etiqueta">Diversificado (2025 - Actual)</span>
+                Instituto Profesional de Computación
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        const btnMenu = document.getElementById('btn-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        btnMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
 
 </body>
 </html>
